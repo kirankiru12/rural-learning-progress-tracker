@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Represents a student in the system.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "class": { "type": "string" },
+        "age": { "type": "number" },
+        "studentId": { "type": "string", "description": "Custom ID like S-001" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "class", "studentId"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Represents a daily activity or lesson record for a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "lessonName": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "score": { "type": "number" },
+        "attendance": { "type": "string", "enum": ["present", "absent"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "lessonName", "date", "attendance"]
+    }
+  },
+  "firestore": {
+    "/students/{studentDocId}": {
+      "schema": "Student",
+      "description": "Collection of students"
+    },
+    "/activities/{activityId}": {
+      "schema": "Activity",
+      "description": "Collection of learning activities/lessons"
+    },
+    "/admins/{adminId}": {
+      "schema": { "type": "object", "properties": { "role": { "type": "string" } } },
+      "description": "Authorized administrative users"
+    }
+  }
+}
